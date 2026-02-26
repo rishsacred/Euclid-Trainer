@@ -1,0 +1,31 @@
+{
+  "problems": [
+    {
+      "id": 1,
+      "year": 2020,
+      "number": 1,
+      "statement": "Solve for $x$: $2x + 3 = 7$.",
+      "difficulty": 1,
+      "topic": "algebra",
+      "solution": "$x = 2$"
+    },
+    {
+      "id": 2,
+      "year": 2020,
+      "number": 5,
+      "statement": "In triangle $ABC$, $AB = 5$, $BC = 6$, $CA = 7$. Find the area.",
+      "difficulty": 2,
+      "topic": "geometry",
+      "solution": "Using Heron's formula: $s = 9$, area = $\\sqrt{9 \\cdot 4 \\cdot 3 \\cdot 2} = 6\\sqrt{6}$."
+    },
+    {
+      "id": 3,
+      "year": 2019,
+      "number": 10,
+      "statement": "Find all integers $n$ such that $n^2 + 2n + 3$ is a perfect square.",
+      "difficulty": 3,
+      "topic": "number theory",
+      "solution": "Set $n^2+2n+3 = k^2$, complete square: $(n+1)^2 + 2 = k^2$, so $(k - n - 1)(k + n + 1) = 2$. Only solution: $n = -2$ or $n = 0$."
+    }
+  ]
+}
