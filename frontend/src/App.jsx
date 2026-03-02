@@ -1,34 +1,45 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useState, useEffect } from 'react'
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom'
 import './App.css'
+import Home from './pages/Home'
+import Browse from './pages/Browse'
+import Daily from './pages/Daily'
+import Random from './pages/Random'
+import ProblemDetail from './pages/ProblemDetail'
+import ExamMode from './pages/ExamMode'
+import Analytics from './pages/Analytics'
+import MistakeLog from './pages/MistakeLog'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <Router>
+      <div className="app-container">
+        <nav className="navbar">
+          <Link to="/" className="nav-brand">📐 Euclid Trainer</Link>
+          <div className="nav-links">
+            <Link to="/browse">Browse</Link>
+            <Link to="/daily">Daily Problem</Link>
+            <Link to="/random">Random Problem</Link>
+            <Link to="/exam">Exam Mode</Link>
+            <Link to="/analytics">Analytics</Link>
+            <Link to="/mistakes">Mistakes</Link>
+          </div>
+        </nav>
+
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/browse" element={<Browse />} />
+            <Route path="/daily" element={<Daily />} />
+            <Route path="/random" element={<Random />} />
+            <Route path="/exam" element={<ExamMode />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/mistakes" element={<MistakeLog />} />
+            <Route path="/problem/:id" element={<ProblemDetail />} />
+          </Routes>
+        </main>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </Router>
   )
 }
 
